@@ -1,0 +1,35 @@
+{
+  "name": "testgen-eval",
+  "version": "1.0.0",
+  "description": "A small eval for an LLM test-case generator: deterministic checks plus an LLM judge.",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "eval": "node src/run.ts --reps 3 --judge-twice",
+    "eval:smoke": "node src/run.ts --reps 1 --stories S1 --judge --run-id smoke",
+    "report": "node src/report.ts",
+    "calibrate-judge": "node src/calibrate-judge.ts"
+  },
+  "author": "",
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.3.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=23.6"
+  }
+}

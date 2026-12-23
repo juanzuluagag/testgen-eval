@@ -1,0 +1,68 @@
+{
+  "_note": "Hand-written reference suite for story S3. It must pass every deterministic check; the grader tests mutate it into known-bad variants.",
+  "test_cases": [
+    {
+      "id": "TC1",
+      "title": "Cancel well before the start time is free",
+      "type": "positive",
+      "covers": ["AC1"],
+      "preconditions": ["A confirmed booking that starts in 48 hours"],
+      "steps": [
+        { "action": "Open the booking and tap Cancel", "expected": "The cancellation screen shows a fee of $0" },
+        { "action": "Confirm the cancellation", "expected": "The booking shows as Cancelled and no charge is made" }
+      ]
+    },
+    {
+      "id": "TC2",
+      "title": "Cancel one minute before the 24-hour limit is still free",
+      "type": "boundary",
+      "covers": ["AC1"],
+      "preconditions": ["A confirmed booking that starts in 24 hours and 1 minute"],
+      "steps": [
+        { "action": "Open the booking and tap Cancel", "expected": "The cancellation screen shows a fee of $0" }
+      ]
+    },
+    {
+      "id": "TC3",
+      "title": "Cancel exactly 24 hours before charges the 50% fee",
+      "type": "boundary",
+      "covers": ["AC2", "AC3"],
+      "preconditions": ["A confirmed $80 booking that starts in exactly 24 hours"],
+      "steps": [
+        { "action": "Open the booking and tap Cancel", "expected": "The cancellation screen shows a fee of $40 and asks for confirmation" },
+        { "action": "Confirm the cancellation", "expected": "The booking shows as Cancelled and $40 is charged" }
+      ]
+    },
+    {
+      "id": "TC4",
+      "title": "Cancel a few hours before the start charges the 50% fee",
+      "type": "positive",
+      "covers": ["AC2"],
+      "preconditions": ["A confirmed $60 booking that starts in 2 hours"],
+      "steps": [
+        { "action": "Open the booking, tap Cancel and confirm", "expected": "The booking shows as Cancelled and $30 is charged" }
+      ]
+    },
+    {
+      "id": "TC5",
+      "title": "Dismissing the fee screen keeps the booking",
+      "type": "negative",
+      "covers": ["AC3"],
+      "preconditions": ["A confirmed booking that starts in 3 hours"],
+      "steps": [
+        { "action": "Open the booking and tap Cancel", "expected": "The cancellation screen shows the fee and asks for confirmation" },
+        { "action": "Go back without confirming", "expected": "The booking is still Confirmed and nothing is charged" }
+      ]
+    },
+    {
+      "id": "TC6",
+      "title": "A booking cannot be cancelled after the service starts",
+      "type": "negative",
+      "covers": ["AC4"],
+      "preconditions": ["A booking whose service started 10 minutes ago"],
+      "steps": [
+        { "action": "Open the booking", "expected": "The Cancel option is not available" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "v2-2026-12-22",
+  "generator": {
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "prompt": "v2",
+    "prompt_hash": "c319d18bc584"
+  },
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "times": 2
+  },
+  "reps": 3,
+  "stories": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8"
+  ],
+  "git_sha": "uncommitted",
+  "sdk_version": "1.25.0",
+  "started_at": "2026-12-22T23:47:19.947Z"
+}

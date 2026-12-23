@@ -1,0 +1,90 @@
+[
+  {
+    "id": "S1",
+    "title": "Book a one-time service",
+    "story": "As a homeowner, I want to book a one-time service for my address, so that a provider comes on the date I choose.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "The customer can only book an address inside the service area; an address outside it shows the message \"We don't serve this area yet\".", "boundary": false },
+      { "id": "AC2", "text": "The service date must be at least 24 hours after the moment of booking.", "boundary": true },
+      { "id": "AC3", "text": "The total price, including taxes, is shown before the customer confirms the booking.", "boundary": false },
+      { "id": "AC4", "text": "After confirming, the customer sees a confirmation screen with a booking number and receives a confirmation email.", "boundary": false }
+    ]
+  },
+  {
+    "id": "S2",
+    "title": "Reschedule a booking",
+    "story": "As a customer, I want to reschedule an upcoming booking, so that I can change the date without cancelling.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "A booking can be rescheduled until 12 hours before its start time; after that, the Reschedule button is disabled.", "boundary": true },
+      { "id": "AC2", "text": "A booking can be rescheduled at most 2 times.", "boundary": true },
+      { "id": "AC3", "text": "The new date must follow the same 24-hour minimum notice as a new booking.", "boundary": true },
+      { "id": "AC4", "text": "The assigned provider is notified of the new date.", "boundary": false }
+    ]
+  },
+  {
+    "id": "S3",
+    "title": "Cancel a booking",
+    "story": "As a customer, I want to cancel a booking, so that I'm not charged for a service I no longer need.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "Cancelling more than 24 hours before the start time is free.", "boundary": true },
+      { "id": "AC2", "text": "Cancelling 24 hours or less before the start time charges a fee of 50% of the booking price.", "boundary": true },
+      { "id": "AC3", "text": "The fee, if any, is shown and must be confirmed before the cancellation is final.", "boundary": false },
+      { "id": "AC4", "text": "A booking cannot be cancelled once the service has started.", "boundary": false }
+    ]
+  },
+  {
+    "id": "S4",
+    "title": "Rate a provider",
+    "story": "As a customer, I want to rate the provider after a job, so that other customers can choose well.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "The rating is a whole number of stars from 1 to 5; it is required to submit.", "boundary": true },
+      { "id": "AC2", "text": "The comment is optional and limited to 500 characters.", "boundary": true },
+      { "id": "AC3", "text": "A job can only be rated after it is marked as completed.", "boundary": false },
+      { "id": "AC4", "text": "Each job can be rated only once; the rating cannot be edited after submitting.", "boundary": false }
+    ]
+  },
+  {
+    "id": "S5",
+    "title": "Add property photos",
+    "story": "As a customer, I want to add photos of my yard to a booking, so that the provider knows what to expect.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "Accepted formats are JPEG, PNG and HEIC; any other format is rejected with a message naming the accepted formats.", "boundary": false },
+      { "id": "AC2", "text": "Each photo can be at most 10 MB.", "boundary": true },
+      { "id": "AC3", "text": "A booking can have at most 5 photos.", "boundary": true },
+      { "id": "AC4", "text": "The customer can delete a photo until the service starts.", "boundary": false }
+    ]
+  },
+  {
+    "id": "S6",
+    "title": "Apply a promo code",
+    "story": "As a customer, I want to apply a promo code at checkout, so that I get the advertised discount.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "A valid code reduces the total and the discount is shown as its own line.", "boundary": false },
+      { "id": "AC2", "text": "An expired or unknown code shows \"This code isn't valid\" and the total does not change.", "boundary": false },
+      { "id": "AC3", "text": "Only one code can be applied per booking; applying a second code replaces the first.", "boundary": false },
+      { "id": "AC4", "text": "A code only applies when the order subtotal is at least $40.", "boundary": true }
+    ]
+  },
+  {
+    "id": "S7",
+    "title": "Provider accepts a job",
+    "story": "As a service provider, I want to accept job offers, so that I can fill my schedule.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "A job offer can be accepted within 2 hours of being sent; after that it expires and is offered to the next provider.", "boundary": true },
+      { "id": "AC2", "text": "A provider cannot accept a job that overlaps in time with a job they already accepted.", "boundary": false },
+      { "id": "AC3", "text": "When a provider accepts, the customer is notified with the provider's name.", "boundary": false },
+      { "id": "AC4", "text": "Once one provider accepts a job, the offer is withdrawn from all other providers.", "boundary": false }
+    ]
+  },
+  {
+    "id": "S8",
+    "title": "Recurring service plan",
+    "story": "As a customer, I want a recurring service plan, so that my yard is maintained without booking each time.",
+    "acceptance_criteria": [
+      { "id": "AC1", "text": "The customer can choose a weekly, every-two-weeks or monthly frequency.", "boundary": false },
+      { "id": "AC2", "text": "The customer can pause the plan for 1 to 4 weeks; after the pause, the plan resumes automatically.", "boundary": true },
+      { "id": "AC3", "text": "The date of the next visit is always shown on the plan screen.", "boundary": false },
+      { "id": "AC4", "text": "Changing the frequency applies from the next visit that has not been confirmed yet.", "boundary": false }
+    ]
+  }
+]
